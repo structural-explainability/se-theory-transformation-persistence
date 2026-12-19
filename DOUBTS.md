@@ -1,8 +1,9 @@
 # Research Doubts and Open Questions
 
 This document records the current research assessment,
-known limitations, unresolved questions, and safeguards
-against overclaiming for this theory.
+known limitations, and unresolved questions for this theory.
+Standing rules against overclaiming are recorded in
+[DECISIONS.md](./DECISIONS.md).
 
 For the three research criteria, doubt classifications,
 status definitions, and procedures, see the
@@ -101,47 +102,10 @@ whether its assumptions are satisfied.
 These questions concern the connection
 between a formal theorem and the scientific claim made about it.
 A theorem may be correct while its informal interpretation is too strong.
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules in
+[DECISIONS.md](./DECISIONS.md).
 
-### UC-001. (STANDING RULES) Agreement on Dimensions Is Not Referent Identity
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read agreement on observed dimensions as identity.
-
-#### Current Knowledge
-
-Distinct referents may agree on all selected dimensions.
-
-#### Standing Rules
-
-1. Do not present agreement on selected dimensions as establishing referent identity.
-2. State the state model, classification, and dimension set with every observer result.
-
-### UC-002. (STANDING RULES) Soundness and Completeness
-
-#### Research criterion
-
-Mathematical Correctness
-
-#### Concern
-
-A reader might read presentation soundness as unconditional, or completeness as established.
-
-#### Current Knowledge
-
-`presentationSound_observe_iff` and `presentationSound_of_disjoint` give soundness under conditions.
-`detectsBreaks_maximal_iff` is a model-specific break-detection result.
-Presentation completeness and scientific adequacy are not established.
-
-#### Standing Rules
-
-1. State the conditions with every soundness result.
-2. Do not present completeness as established.
+**None currently identified.**
 
 <!-- markdownlint-enable MD024 -->
