@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.2.0] - 2026-12-19
+
 ### Highlights
 
 - **When can an observer audit a classification?** In the maximal model, one
@@ -40,10 +44,6 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   Concern, Current Knowledge, and Standing Rules headed Context, Basis, and
   Rules. `DOUBTS.md` Register 3 now points to `DECISIONS.md`.
 
----
-
-## [0.2.1] - 2026-10-30
-
 ### Updated
 
 - Updated the Lean toolchain (see `lean-toolchain`).
@@ -53,13 +53,6 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - `leanchecker` and the axiom audit are skipped in this repo because it
   depends on other SE theory packages. A source scan for `axiom`
   declarations and `native_decide` runs instead.
-
----
-
-## [0.2.0] - 2026-10-26
-
-### Updated
-
 - moved out lint/
 - minor documentation updates
 - partial uvx pup-up of supporting files
@@ -127,11 +120,10 @@ Follow these steps exactly when creating a new release.
 
 ### Task 1. Update release metadata (manual edits)
 
-1.1. CITATION.cff: update version and date-released
-1.2. lakefile.toml: update version
-1.3. CHANGELOG.md: add section, move unreleased entries, update links
-1.4. pyproject.toml: update version (near top of the file)
-1.5. .github/workflows/deploy-zensical-lean.yml (optional temporary version in BB1)
+1.1. `CITATION.cff`: update version and date-released
+1.2. `lakefile.toml`: update version
+1.3. `CHANGELOG.md`: add section, move unreleased entries, update links
+1.4. `pyproject.toml`: update version (near top of the file)
 
 ### Task 2. Set Up and Validate
 
@@ -191,14 +183,13 @@ git push origin vX.Y.Z
 ## Only As Needed (delete a tag)
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-transformation-persistence/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.2.1
+[Unreleased]: https://github.com/structural-explainability/se-theory-transformation-persistence/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.2.0
 [0.1.1]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.1.1
 [0.1.0]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.1.0
