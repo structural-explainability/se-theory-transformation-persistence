@@ -7,6 +7,7 @@ module -- shake: keep-all
 
 public import SE.TransformationPersistence.Lift
 public import SE.TransformationPersistence.Observer
+public import SE.TransformationPersistence.Audit
 public import SE.TransformationPersistence.Conformance
 
 /-!

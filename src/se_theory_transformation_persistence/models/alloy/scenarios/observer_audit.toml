@@ -1,0 +1,79 @@
+schema = "se-alloy-scenario-1"
+id = "observer-audit"
+question = "In the maximal model, when can one observer be both sound for a classification and see every step of every breaking operator, and which preserving operators make which breaks invisible to every sound observer?"
+lean = [
+    "TP.DEF.OBSERVE",
+    "TP.THM.PRESENTATION_SOUND_OF_DISJOINT",
+    "TP.THM.PRESENTATION_SOUND_OBSERVE_MAXIMAL_IFF",
+    "TP.THM.DETECTS_BREAKS_MAXIMAL_IFF",
+    "TP.THM.EXISTS_SOUND_DETECTING_MAXIMAL_IFF",
+    "TR.DEF.FOOTPRINT",
+    "TR.DEF.REQUIREMENTS",
+]
+model = "../observer_audit.als"
+limitations = "Covers the maximal model only, which assumes just the frame and change laws; a model with stronger effect laws may admit more sound observers. The taxonomy block is generated from the Lean source by generate_taxonomy.py. Expected outcomes were predicted by hand before the first run, except ExpectedConflicts, whose expected relation was computed independently in Python from the same Lean source. The checks quantify over every classification of the 17 operators and every observer over the 11 dimensions, so within this encoding they are exhaustive, not bounded samples."
+
+[[command]]
+label = "SoundDetectingImpliesAuditable"
+kind = "check"
+scope = "for 1"
+expected = "no-counterexample"
+note = "Exhaustive over classifications and observers."
+
+[[command]]
+label = "CanonicalWitnessesAuditable"
+kind = "check"
+scope = "for 1"
+expected = "no-counterexample"
+note = "The canonical observer, every dimension outside the preserving footprints, works whenever any observer does."
+
+[[command]]
+label = "PreservingMGBlocksEveryBreak"
+kind = "check"
+scope = "for 1"
+expected = "no-counterexample"
+
+[[command]]
+label = "PreservingRVBlocksEveryBreak"
+kind = "check"
+scope = "for 1"
+expected = "no-counterexample"
+
+[[command]]
+label = "ExpectedConflicts"
+kind = "check"
+scope = "for 1"
+expected = "no-counterexample"
+note = "85 of the 272 ordered pairs of distinct operators conflict; Alloy and Python agree on which."
+
+[[command]]
+label = "RO_Preserving_CL_Breaking"
+kind = "run"
+scope = "for 1"
+expected = "no-instance"
+note = "CL must change composition or arrangement; RO may change arrangement, so seeing both dimensions is unsound."
+
+[[command]]
+label = "CP_Preserving_PR_Breaking"
+kind = "run"
+scope = "for 1"
+expected = "no-instance"
+
+[[command]]
+label = "AT_Preserving_BD_Breaking"
+kind = "run"
+scope = "for 1"
+expected = "instance-found"
+
+[[command]]
+label = "AllApplicableAuditable"
+kind = "run"
+scope = "for 1"
+expected = "instance-found"
+
+[[command]]
+label = "SoundImpliesDetects"
+kind = "check"
+scope = "for 1"
+expected = "counterexample-found"
+note = "Negative control: the empty observer is sound and sees nothing."

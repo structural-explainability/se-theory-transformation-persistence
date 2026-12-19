@@ -11,6 +11,26 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Highlights
+
+- **When can an observer audit a classification?** In the maximal model, one
+  observer is both sound and sees every step of every breaking operator exactly
+  when each breaking operator has a required clause outside every preserving
+  footprint, proved in Lean. Over the actual taxonomy, 85 of the 272 ordered
+  operator pairs conflict; declaring `MG` or `RV` preserving blocks every break.
+
+### Added
+
+- `SE.TransformationPersistence.Audit`: `exists_sound_detecting_maximal_iff`.
+- `SETest.TransformationPersistence.Audit`: with reordering preserving and
+  cloning breaking, no observer is both sound and sees every cloning step.
+- **Alloy model** (`src/se_theory_transformation_persistence/models/alloy/`):
+  `observer_audit.als` checks the characterization over every classification
+  and observer, and lists the conflicting operator pairs. `generate_taxonomy.py`
+  writes its taxonomy data from the Lean source. Checked by
+  `se-formal-model-kit-java`.
+- `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
+
 ### Changed
 
 - Standing rules moved from `DOUBTS.md` (Register 3, entries marked

@@ -151,3 +151,13 @@ lean_symbol = "SE.Persistence.Classification.liftKind_wellFormed"
 lean_kind = "theorem"
 source_module = "SE.TransformationPersistence.Lift"
 description = "Lifting a well-formed kind classification preserves well-formedness."
+
+[theorem.ExistsSoundDetectingMaximalIff]
+order = 15
+id = "ExistsSoundDetectingMaximalIff"
+cite_id = "TP.THM.EXISTS_SOUND_DETECTING_MAXIMAL_IFF"
+name = "Sound and detecting observer exists iff"
+lean_symbol = "SE.TransformationPersistence.exists_sound_detecting_maximal_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Audit"
+description = "In the maximal model, some observer is both sound for a classification and sees every step of every breaking operator exactly when every breaking operator has a required clause that avoids every preserving footprint. The observer of all dimensions outside the preserving footprints is then a witness."
