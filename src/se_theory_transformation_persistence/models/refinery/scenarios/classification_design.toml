@@ -1,0 +1,85 @@
+schema = "se-refinery-scenario-1"
+id = "transformation-persistence-classification-design"
+question = "While a classification is being designed, do pairwise operator conflicts suffice to keep it auditable, or can decisions that are each compatible with an operator's breaking jointly rule it out?"
+lean = [
+  "TP.THM.PRESENTATION_SOUND_OBSERVE_MAXIMAL_IFF",
+  "TP.THM.DETECTS_BREAKS_MAXIMAL_IFF",
+  "TP.THM.EXISTS_SOUND_DETECTING_MAXIMAL_IFF",
+  "TR.DEF.FOOTPRINT",
+  "TR.DEF.REQUIREMENTS",
+]
+problem = "../classification_design.problem"
+limitations = "The actual taxonomy (17 operators, 11 dimensions, 19 required clauses), generated from the Lean source; the maximal model only. Generation results are the generator's report, not proofs; the auditability criterion itself is proved in Lean."
+
+[[task]]
+label = "undecided"
+kind = "propagate"
+expected = "consistent"
+
+[task.values]
+"breaking(CP)" = "unknown"
+"preserving(BR)" = "unknown"
+
+[[task]]
+label = "some-auditable"
+kind = "generate"
+requires = "undecided"
+expected = "success"
+
+[[task]]
+label = "ro-preserving-cl-breaking"
+kind = "generate"
+requires = "some-auditable"
+statements = ["preserving(RO).", "breaking(CL).", "default !preserving(*).", "default !breaking(*)."]
+expected = "unsatisfiable"
+note = "A pairwise conflict found by the Alloy model and proved in SETest (RO preserving blocks CL). Undecided operators are set to neither (default !preserving, !breaking): classifying an operator only adds constraints, so an auditable completion exists exactly when this one is auditable. Without that reduction the first run timed out at 60 s."
+
+[[task]]
+label = "br-preserving-cp-breaking"
+kind = "generate"
+requires = "some-auditable"
+statements = ["preserving(BR).", "breaking(CP)."]
+expected = "success"
+note = "BR alone does not block CP: CP's clause {referentPopulation, representationPopulation} avoids BR's footprint."
+
+[[task]]
+label = "sp-preserving-cp-breaking"
+kind = "generate"
+requires = "some-auditable"
+statements = ["preserving(SP).", "breaking(CP)."]
+expected = "success"
+note = "SP alone does not block CP: CP's clause {lineage} avoids SP's footprint."
+
+[[task]]
+label = "br-sp-preserving-cp-breaking"
+kind = "generate"
+requires = "some-auditable"
+statements = ["preserving(BR).", "preserving(SP).", "breaking(CP).", "default !preserving(*).", "default !breaking(*)."]
+expected = "unsatisfiable"
+note = "Joint conflict: together BR and SP hit both of CP's clauses, though neither alone blocks CP and the pair is not among the 85 pairwise conflicts. Undecided operators are set to neither (default !preserving, !breaking): classifying an operator only adds constraints, so an auditable completion exists exactly when this one is auditable. Without that reduction the first run timed out at 60 s."
+
+[[task]]
+label = "br-sp-preserving-propagated"
+kind = "propagate"
+statements = ["preserving(BR).", "preserving(SP)."]
+expected = "consistent"
+note = "Prediction: propagation does not derive that CP cannot be breaking; the auditability conditions are error predicates, checked rather than propagated."
+
+[task.values]
+"breaking(CP)" = "unknown"
+
+[[task]]
+label = "br-sp-preserving-cp-not-breaking"
+kind = "generate"
+requires = "some-auditable"
+statements = ["preserving(BR).", "preserving(SP).", "!breaking(CP)."]
+expected = "success"
+note = "With br-sp-preserving-cp-breaking: once BR and SP are preserving, CP is forced not to be breaking in every auditable completion."
+
+[[task]]
+label = "mg-preserving-at-breaking"
+kind = "generate"
+requires = "some-auditable"
+statements = ["preserving(MG).", "breaking(AT).", "default !preserving(*).", "default !breaking(*)."]
+expected = "unsatisfiable"
+note = "MG's footprint is every dimension: declaring it preserving leaves no sound observer that sees any break (as in the Alloy model). Undecided operators are set to neither (default !preserving, !breaking): classifying an operator only adds constraints, so an auditable completion exists exactly when this one is auditable. Without that reduction the first run timed out at 60 s."

@@ -11,6 +11,28 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Refinery models** (`src/se_theory_transformation_persistence/models/refinery/`):
+  auditability of a classification while it is being designed, over the actual
+  taxonomy. Checked by se-formal-model-kit-java 0.2.0 or later; needs Java 25 or later.
+  - **Theoretical finding:** pairwise operator conflicts do not suffice.
+    Declaring BR and SP preserving forbids CP from being breaking in any
+    auditable classification, though neither alone does and the pair is not
+    among the 85 pairwise conflicts: together their footprints hit both of CP's
+    required clauses. This follows from `exists_sound_detecting_maximal_iff`;
+    the pairwise list is not a substitute for the criterion.
+  - **Computational evidence:** all nine tasks observed as predicted, with
+    expected outcomes written before the first run. On the first run the three
+    unsatisfiable tasks timed out at 60 s; they pass after a sound reduction
+    (undecided operators set to neither, since classifying only adds
+    constraints) recorded in each task's note.
+  - **Consequence:** a classification built up by pairwise checks can lose
+    auditability without any pairwise warning; the full criterion must be
+    rechecked as decisions accumulate.
+- `generate_taxonomy.py refinery` writes the same taxonomy as a Refinery module
+  (`models/refinery/taxonomy.refinery`); its default Alloy output is unchanged.
+
 ---
 
 ## [0.2.0] - 2026-12-19

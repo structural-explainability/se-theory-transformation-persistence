@@ -1,0 +1,39 @@
+% classification_design.problem
+%
+% Can a classification still be audited at the level of dimensions while it is
+% being designed, that is, while some operators are not yet classified?
+%
+% A classification calls each operator preserving, breaking, or neither.
+% An observer sees a set of dimensions. In the maximal model:
+%   sound    the observer avoids the footprint of every preserving operator
+%            (TP.THM.PRESENTATION_SOUND_OBSERVE_MAXIMAL_IFF);
+%   detects  it contains a whole required clause of every breaking operator
+%            (TP.THM.DETECTS_BREAKS_MAXIMAL_IFF).
+% The classification is auditable when some observer is both
+% (TP.THM.EXISTS_SOUND_DETECTING_MAXIMAL_IFF, proved in Lean).
+%
+% Every operator's classification and the observer are left unknown;
+% tasks decide some of them and ask what the rest must be.
+% The taxonomy data is generated from the Lean source (taxonomy.refinery).
+% The Alloy model observer_audit.als asks the same question of fully stated
+% classifications and pairs of operators.
+
+problem classification_design.
+import taxonomy.
+
+pred preserving(Op o).
+pred breaking(Op o).
+error preservingAndBreaking(Op o) <-> preserving(o), breaking(o).
+
+pred sees(Dim d).
+
+% Sound: no seen dimension is in a preserving operator's footprint.
+error unsound(Op o, Dim d) <-> preserving(o), footprint(o, d), sees(d).
+% The same condition as a forward inference, sound for every auditable
+% completion; it lets propagation remove dimensions from the observer.
+propagation rule avoidFootprint(Op o, Dim d) <-> must preserving(o), must footprint(o, d) ==> !sees(d).
+
+% Detects breaks: some required clause of each breaking operator is wholly seen.
+pred clauseMissed(Clause c) <-> member(c, d), !sees(d).
+pred detected(Op o) <-> owner(c, o), !clauseMissed(c).
+error undetected(Op o) <-> breaking(o), !detected(o).
