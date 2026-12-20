@@ -1,18 +1,25 @@
-# generate_taxonomy.py
-#
-# Generates the taxonomy block of observer_audit.als from the Lean source of
-# se-theory-transformation (footprint, requirements), so the Alloy data cannot
-# drift by hand-copying. Run from the repository root after `lake build`:
-#
-#   uv run python src/se_theory_transformation_persistence/models/alloy/generate_taxonomy.py
-#
-# With the argument `conflicts`, it also prints, to stderr, the operator pairs
-# computed independently in Python for the ExpectedConflicts check.
-# With the argument `refinery`, it prints the same taxonomy as the Refinery
-# module ../refinery/taxonomy.refinery instead of the Alloy block.
+"""generate_taxonomy.py
+
+Generates the taxonomy block of observer_audit.als
+from the Lean source of
+se-theory-transformation (footprint, requirements),
+so the Alloy data cannot
+drift by hand-copying.
+
+Run from the repository root after `lake build`:
+
+   uv run python src/se_theory_transformation_persistence/models/alloy/generate_taxonomy.py
+
+With the argument `conflicts`, it also prints, to stderr, the operator pairs
+computed independently in Python for the ExpectedConflicts check.
+
+With the argument `refinery`, it prints the same taxonomy as the Refinery
+module ../refinery/taxonomy.refinery instead of the Alloy block.
+"""
+
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 
 src = Path(
     ".lake/packages/se-theory-transformation/SE/Transformation/Effect/Dimension.lean"
@@ -29,6 +36,16 @@ dims = re.findall(
 
 
 def block(name, end):
+    """
+    Extracts a block of Lean source code starting with the definition of the given name and ending at the specified end marker.
+
+    Args:
+        name (str): The name of the definition to extract.
+        end (str): The marker indicating the end of the block.
+
+    Returns:
+        str: The extracted Lean source code block.
+    """
     s = src.index(f"def {name} :")
     e = src.index(end, s)
     return src[s:e]
@@ -39,6 +56,15 @@ rq_text = block("requirements", "-- RR.DEFINES: TR.DEF.CHARACTERISTIC")
 
 
 def cases(text):
+    """
+    Extracts operator cases from the given Lean source text.
+
+    Args:
+        text (str): The Lean source text containing operator cases.
+
+    Returns:
+        dict: A dictionary mapping operator codes to their corresponding body text.
+    """
     parts = re.split(r"\|\s*OperatorCode\.(\w+)\s*=>", text)[1:]
     return {parts[i]: parts[i + 1] for i in range(0, len(parts), 2)}
 
