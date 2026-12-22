@@ -8,6 +8,7 @@ module -- shake: keep-all
 import SETest.TransformationPersistence.Lift
 import SETest.TransformationPersistence.Observer
 import SETest.TransformationPersistence.Audit
+import SETest.TransformationPersistence.Blocking
 
 /-!
 # Transformation-Persistence Tests

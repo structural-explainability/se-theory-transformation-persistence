@@ -48,10 +48,10 @@ clause that avoids the footprint of every preserving operator. -/
 theorem exists_sound_detecting_maximal_iff (c : Classification OperatorCode) :
     (∃ S : List Dimension,
         c.PresentationSound (dynamicsOf maximalModel) (observe maximalModel S) ∧
-        ∀ op, c.IsBrk op → ∀ s t, maximalModel.step op s t →
+        ∀ op, c.IsIdentityBreaking op → ∀ s t, maximalModel.step op s t →
           ¬ AgreesOn maximalModel S s t) ↔
-      ∀ op, c.IsBrk op → ∃ C, C ∈ requirements op ∧
-        ∀ d, d ∈ C → ∀ op', c.IsPrs op' → d ∉ footprint op' := by
+      ∀ op, c.IsIdentityBreaking op → ∃ C, C ∈ requirements op ∧
+        ∀ d, d ∈ C → ∀ op', c.IsIdentityPreserving op' → d ∉ footprint op' := by
   constructor
   · rintro ⟨S, hsound, hdet⟩ op hop
     have hdisj := (presentationSound_observe_maximal_iff c S).1 hsound
@@ -60,8 +60,8 @@ theorem exists_sound_detecting_maximal_iff (c : Classification OperatorCode) :
   · intro h
     classical
     let S := referenceDimensions.filter
-      (fun d => decide (∀ op', c.IsPrs op' → d ∉ footprint op'))
-    have hmem : ∀ d, d ∈ S ↔ ∀ op', c.IsPrs op' → d ∉ footprint op' := by
+      (fun d => decide (∀ op', c.IsIdentityPreserving op' → d ∉ footprint op'))
+    have hmem : ∀ d, d ∈ S ↔ ∀ op', c.IsIdentityPreserving op' → d ∉ footprint op' := by
       intro d
       simp [S, List.mem_filter, referenceDimensions_complete d]
     refine ⟨S, ?_, ?_⟩

@@ -30,9 +30,9 @@ open SE.Persistence SE.Transformation
   persist _ := False
 
 -- `RV` and `VS` are both versioning operators, so both preserve.
-example : versioningOnly.liftFamily.IsPrs OperatorCode.RV := by decide
-example : versioningOnly.liftFamily.IsPrs OperatorCode.VS := by decide
-example : ¬ versioningOnly.liftFamily.IsPrs OperatorCode.BR := by decide
+example : versioningOnly.liftFamily.IsIdentityPreserving OperatorCode.RV := by decide
+example : versioningOnly.liftFamily.IsIdentityPreserving OperatorCode.VS := by decide
+example : ¬ versioningOnly.liftFamily.IsIdentityPreserving OperatorCode.BR := by decide
 
 example :
     versioningOnly.liftFamily.pattern OperatorCode.RV =

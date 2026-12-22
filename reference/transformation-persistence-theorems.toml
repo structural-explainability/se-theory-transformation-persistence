@@ -161,3 +161,223 @@ lean_symbol = "SE.TransformationPersistence.exists_sound_detecting_maximal_iff"
 lean_kind = "theorem"
 source_module = "SE.TransformationPersistence.Audit"
 description = "In the maximal model, some observer is both sound for a classification and sees every step of every breaking operator exactly when every breaking operator has a required clause that avoids every preserving footprint. The observer of all dimensions outside the preserving footprints is then a witness."
+
+[theorem.BlocksMono]
+order = 16
+id = "BlocksMono"
+cite_id = "TP.THM.BLOCKS_MONO"
+name = "Blocks mono"
+lean_symbol = "SE.TransformationPersistence.blocks_mono"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "A larger set of commitments still blocks."
+
+[theorem.BlocksSingletonIff]
+order = 17
+id = "BlocksSingletonIff"
+cite_id = "TP.THM.BLOCKS_SINGLETON_IFF"
+name = "Blocks singleton iff"
+lean_symbol = "SE.TransformationPersistence.blocks_singleton_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "One commitment blocks alone exactly when it hits every clause."
+
+[theorem.BlocksEmptyIff]
+order = 18
+id = "BlocksEmptyIff"
+cite_id = "TP.THM.BLOCKS_EMPTY_IFF"
+name = "Blocks empty iff"
+lean_symbol = "SE.TransformationPersistence.blocks_empty_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "The empty set blocks exactly when there are no clauses."
+
+[theorem.MinimalBlockingNotBlocksOfSubset]
+order = 19
+id = "MinimalBlockingNotBlocksOfSubset"
+cite_id = "TP.THM.MINIMAL_BLOCKING_NOT_BLOCKS_OF_SUBSET"
+name = "Minimal blocking not blocks of subset"
+lean_symbol = "SE.TransformationPersistence.MinimalBlocking.not_blocks_of_subset"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "No proper subset of an inclusion-minimal blocking set blocks."
+
+[theorem.MinimalBlockingExistsPrivate]
+order = 20
+id = "MinimalBlockingExistsPrivate"
+cite_id = "TP.THM.MINIMAL_BLOCKING_EXISTS_PRIVATE"
+name = "Minimal blocking exists private"
+lean_symbol = "SE.TransformationPersistence.MinimalBlocking.exists_private"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Each member of an inclusion-minimal blocking set hits a clause no other member hits."
+
+[theorem.MinimalBlockingLengthLe]
+order = 21
+id = "MinimalBlockingLengthLe"
+cite_id = "TP.THM.MINIMAL_BLOCKING_LENGTH_LE"
+name = "Minimal blocking length le"
+lean_symbol = "SE.TransformationPersistence.MinimalBlocking.length_le"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "An inclusion-minimal blocking set has at most as many members as there are clauses."
+
+[theorem.ExistsMinimalSublist]
+order = 22
+id = "ExistsMinimalSublist"
+cite_id = "TP.THM.EXISTS_MINIMAL_SUBLIST"
+name = "Exists minimal sublist"
+lean_symbol = "SE.TransformationPersistence.exists_minimal_sublist"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Every finite blocking set contains a duplicate-free inclusion-minimal blocking set."
+
+[theorem.KwiseCompleteOfLengthLe]
+order = 23
+id = "KwiseCompleteOfLengthLe"
+cite_id = "TP.THM.KWISE_COMPLETE_OF_LENGTH_LE"
+name = "K-wise complete of length le"
+lean_symbol = "SE.TransformationPersistence.kwiseComplete_of_length_le"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "With at most `n` clauses, every finite blocking set has a blocking subset of at most `n` members."
+
+[theorem.KwiseCompleteIff]
+order = 24
+id = "KwiseCompleteIff"
+cite_id = "TP.THM.KWISE_COMPLETE_IFF"
+name = "K-wise complete iff"
+lean_symbol = "SE.TransformationPersistence.kwiseComplete_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "`n`-wise analysis is complete exactly when every inclusion-minimal blocking set has at most `n` members."
+
+[theorem.KwiseCompleteOneIff]
+order = 25
+id = "KwiseCompleteOneIff"
+cite_id = "TP.THM.KWISE_COMPLETE_ONE_IFF"
+name = "K-wise complete one iff"
+lean_symbol = "SE.TransformationPersistence.kwiseComplete_one_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "With at least one clause, pairwise analysis is complete exactly when every finite blocking set contains a member that blocks alone."
+
+[theorem.LtLengthOfJointlyBlocking]
+order = 26
+id = "LtLengthOfJointlyBlocking"
+cite_id = "TP.THM.LT_LENGTH_OF_JOINTLY_BLOCKING"
+name = "Lt length of jointly blocking"
+lean_symbol = "SE.TransformationPersistence.lt_length_of_jointly_blocking"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "If a set blocks while none of its subsets with at most `n` members does, there are more than `n` clauses."
+
+[theorem.ExistsMinimalBlockingLengthEq]
+order = 27
+id = "ExistsMinimalBlockingLengthEq"
+cite_id = "TP.THM.EXISTS_MINIMAL_BLOCKING_LENGTH_EQ"
+name = "Exists minimal blocking length eq"
+lean_symbol = "SE.TransformationPersistence.exists_minimalBlocking_length_eq"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "The bound is attained: with `n` clauses, each hit by exactly one of `n` commitments, all `n` commitments form an inclusion-minimal blocking set."
+
+[theorem.ExistsMinimalBlockingNotMinimum]
+order = 28
+id = "ExistsMinimalBlockingNotMinimum"
+cite_id = "TP.THM.EXISTS_MINIMAL_BLOCKING_NOT_MINIMUM"
+name = "Exists minimal blocking not minimum"
+lean_symbol = "SE.TransformationPersistence.exists_minimalBlocking_not_minimum"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Inclusion-minimal is not minimum cardinality: `{0}` and `{1, 2}` are both inclusion-minimal blocking sets."
+
+[theorem.NotBlocksOpIff]
+order = 29
+id = "NotBlocksOpIff"
+cite_id = "TP.THM.NOT_BLOCKS_OP_IFF"
+name = "Not blocks op iff"
+lean_symbol = "SE.TransformationPersistence.not_blocksOp_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "`S` fails to block `b` exactly when some required clause of `b` avoids every footprint in `S`."
+
+[theorem.ExistsSoundDetectingOpMaximalIff]
+order = 30
+id = "ExistsSoundDetectingOpMaximalIff"
+cite_id = "TP.THM.EXISTS_SOUND_DETECTING_OP_MAXIMAL_IFF"
+name = "Exists sound detecting op maximal iff"
+lean_symbol = "SE.TransformationPersistence.exists_sound_detecting_op_maximal_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "In the maximal model, some observer is sound for `c` and sees every step of `b` exactly when the preserving operators of `c` do not block `b`."
+
+[theorem.AuditableIffForallNotBlocksOp]
+order = 31
+id = "AuditableIffForallNotBlocksOp"
+cite_id = "TP.THM.AUDITABLE_IFF_FORALL_NOT_BLOCKS_OP"
+name = "Auditable iff forall not blocks op"
+lean_symbol = "SE.TransformationPersistence.auditable_iff_forall_not_blocksOp"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "A classification is auditable exactly when its preserving operators block no breaking operator."
+
+[theorem.AuditableIffForallExistsSoundDetectingOp]
+order = 32
+id = "AuditableIffForallExistsSoundDetectingOp"
+cite_id = "TP.THM.AUDITABLE_IFF_FORALL_EXISTS_SOUND_DETECTING_OP"
+name = "Auditable iff forall exists sound detecting op"
+lean_symbol = "SE.TransformationPersistence.auditable_iff_forall_exists_sound_detecting_op"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Auditability decomposes by breaking operator: one observer serves every breaking operator exactly when each breaking operator has its own."
+
+[theorem.PairwiseConflictsLength]
+order = 33
+id = "PairwiseConflictsLength"
+cite_id = "TP.THM.PAIRWISE_CONFLICTS_LENGTH"
+name = "Pairwise conflicts length"
+lean_symbol = "SE.TransformationPersistence.pairwiseConflicts_length"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "85 ordered pairwise conflicts, as the Alloy record lists."
+
+[theorem.RequirementsLengthLeTwo]
+order = 34
+id = "RequirementsLengthLeTwo"
+cite_id = "TP.THM.REQUIREMENTS_LENGTH_LE_TWO"
+name = "Requirements length le two"
+lean_symbol = "SE.TransformationPersistence.requirements_length_le_two"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "No operator has more than two required clauses."
+
+[theorem.MinimalBlockingLengthLeTwo]
+order = 35
+id = "MinimalBlockingLengthLeTwo"
+cite_id = "TP.THM.MINIMAL_BLOCKING_LENGTH_LE_TWO"
+name = "Minimal blocking length le two"
+lean_symbol = "SE.TransformationPersistence.minimalBlocking_length_le_two"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Every inclusion-minimal blocking set of an operator has at most two members."
+
+[theorem.JointPairIff]
+order = 36
+id = "JointPairIff"
+cite_id = "TP.THM.JOINT_PAIR_IFF"
+name = "Joint pair iff"
+lean_symbol = "SE.TransformationPersistence.joint_pair_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Two operators other than `b`, neither blocking `b` alone, block it together exactly for `{BR, SP}` against `CP`."
+
+[theorem.MinimalBlockingAvoidingIff]
+order = 37
+id = "MinimalBlockingAvoidingIff"
+cite_id = "TP.THM.MINIMAL_BLOCKING_AVOIDING_IFF"
+name = "Minimal blocking avoiding iff"
+lean_symbol = "SE.TransformationPersistence.minimalBlocking_avoiding_iff"
+lean_kind = "theorem"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Every inclusion-minimal blocking set of `b` that avoids `b` has one member, or is `{BR, SP}` against `CP`. The only joint conflict in the taxonomy."

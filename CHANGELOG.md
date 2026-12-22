@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.3.0] - 2026-12-22
+
 ### Added
 
 - **Refinery models** (`src/se_theory_transformation_persistence/models/refinery/`):
@@ -32,6 +36,31 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
     rechecked as decisions accumulate.
 - `generate_taxonomy.py refinery` writes the same taxonomy as a Refinery module
   (`models/refinery/taxonomy.refinery`); its default Alloy output is unchanged.
+- **Jointly blocking sets** (`SE.TransformationPersistence.Blocking`): when commitments
+  that are each compatible with an alternative eliminate it together.
+  - **General layer**, over any relation between commitments and the clauses that keep an
+    alternative open: blocking and inclusion-minimal blocking sets; every member of an
+    inclusion-minimal blocking set hits a clause no other member hits, so such a set has at
+    most as many members as there are clauses, and the bound is attained; every finite
+    blocking set contains an inclusion-minimal one; checking every set of at most `n`
+    commitments suffices exactly when no inclusion-minimal blocking set is larger, and
+    always when there are at most `n` clauses; inclusion-minimal is not minimum cardinality.
+  - **Auditability instance:** in the maximal model, some observer is sound and sees every
+    step of a breaking operator exactly when the preserving operators do not block it, and
+    auditability decomposes into one such condition per breaking operator.
+  - **Actual taxonomy**, by kernel evaluation: 85 ordered pairwise conflicts, matching the
+    Alloy record; at most two required clauses per operator, so at most two members in any
+    inclusion-minimal blocking set; {BR, SP} against CP is the only joint conflict among
+    operators other than the blocked one.
+  - 5 predicates and 22 theorems registered (`TP.DEF.*`, `TP.THM.*`); SETest checks the
+    {BR, SP} example on observers directly and a three-clause example that no pair reveals.
+  - The Refinery README cites the results and updates its open question on joint conflicts.
+
+### Changed
+
+- Depends on se-theory-persistence `v0.8.0` (was `v0.7.0`) and uses its renamed
+  `Classification.IsIdentityPreserving` and `Classification.IsIdentityBreaking`.
+  This repository's own Lean names, theorem statements up to those renames, and citation IDs are unchanged.
 
 ---
 
@@ -211,7 +240,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-transformation-persistence/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-transformation-persistence/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.3.0
 [0.2.0]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.2.0
 [0.1.1]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.1.1
 [0.1.0]: https://github.com/structural-explainability/se-theory-transformation-persistence/releases/tag/v0.1.0

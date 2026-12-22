@@ -88,14 +88,14 @@ theorem Classification.liftKind_coarse
 /-- An operator is preserving exactly when its family is. -/
 theorem Classification.liftFamily_isPrs_iff
     (c : Classification TransformationFamily) (op : OperatorCode) :
-    c.liftFamily.IsPrs op ↔ c.IsPrs (operatorFamily op) :=
+    c.liftFamily.IsIdentityPreserving op ↔ c.IsIdentityPreserving (operatorFamily op) :=
   Iff.rfl
 
 -- RR.DEFINES: PS.THM.LIFT_KIND_IS_PRS_IFF
 /-- An operator is preserving exactly when its kind is. -/
 theorem Classification.liftKind_isPrs_iff
     (c : Classification TransformationKind) (op : OperatorCode) :
-    c.liftKind.IsPrs op ↔ c.IsPrs (operatorKind op) :=
+    c.liftKind.IsIdentityPreserving op ↔ c.IsIdentityPreserving (operatorKind op) :=
   Iff.rfl
 
 -- RR.DEFINES: PS.THM.LIFT_FAMILY_WELL_FORMED

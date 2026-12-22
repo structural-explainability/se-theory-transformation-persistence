@@ -34,7 +34,7 @@ example (c : Classification OperatorCode) :
 
 -- The footprint criterion holds in every state model.
 example (c : Classification OperatorCode) (S : List Dimension)
-    (h : ∀ op, c.IsPrs op → ∀ d, d ∈ S → d ∉ footprint op) :
+    (h : ∀ op, c.IsIdentityPreserving op → ∀ d, d ∈ S → d ∉ footprint op) :
     c.PresentationSound (dynamicsOf maximalModel) (observe maximalModel S) :=
   presentationSound_of_disjoint maximalModel c S h
 

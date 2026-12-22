@@ -35,7 +35,7 @@ theorem no_sound_detecting_observer :
     ¬ ∃ S : List Dimension,
         reorderPreservesCloneBreaks.PresentationSound (dynamicsOf maximalModel)
           (observe maximalModel S) ∧
-        ∀ op, reorderPreservesCloneBreaks.IsBrk op → ∀ s t, maximalModel.step op s t →
+        ∀ op, reorderPreservesCloneBreaks.IsIdentityBreaking op → ∀ s t, maximalModel.step op s t →
           ¬ AgreesOn maximalModel S s t := by
   rw [exists_sound_detecting_maximal_iff]
   intro h

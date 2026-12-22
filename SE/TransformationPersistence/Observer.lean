@@ -85,7 +85,7 @@ preserving operator agrees on `S`. -/
 theorem presentationSound_observe_iff (M : StateModel)
     (c : Classification OperatorCode) (S : List Dimension) :
     c.PresentationSound (dynamicsOf M) (observe M S) ↔
-      ∀ op, c.IsPrs op → ∀ s t, M.step op s t → AgreesOn M S s t := by
+      ∀ op, c.IsIdentityPreserving op → ∀ s t, M.step op s t → AgreesOn M S s t := by
   constructor
   · intro h op hop s t hst
     exact (observe_eq_iff M S s t).1 (h s t (Generated.rel ⟨op, hop, hst⟩))
@@ -105,7 +105,7 @@ operator, the `S`-presentation is sound. This holds in every state model, by
 the frame law. -/
 theorem presentationSound_of_disjoint (M : StateModel)
     (c : Classification OperatorCode) (S : List Dimension)
-    (h : ∀ op, c.IsPrs op → ∀ d, d ∈ S → d ∉ footprint op) :
+    (h : ∀ op, c.IsIdentityPreserving op → ∀ d, d ∈ S → d ∉ footprint op) :
     c.PresentationSound (dynamicsOf M) (observe M S) :=
   (presentationSound_observe_iff M c S).2 fun op hop _ _ hst d hd =>
     M.frame hst d (h op hop d hd)
@@ -142,7 +142,7 @@ theorem maximalModel_agrees_iff_disjoint (op : OperatorCode)
 theorem presentationSound_observe_maximal_iff
     (c : Classification OperatorCode) (S : List Dimension) :
     c.PresentationSound (dynamicsOf maximalModel) (observe maximalModel S) ↔
-      ∀ op, c.IsPrs op → ∀ d, d ∈ S → d ∉ footprint op := by
+      ∀ op, c.IsIdentityPreserving op → ∀ d, d ∈ S → d ∉ footprint op := by
   rw [presentationSound_observe_iff]
   constructor
   · intro h op hop
@@ -156,9 +156,9 @@ operator exactly when, for each breaking operator, `S` contains a whole
 required clause of it. -/
 theorem detectsBreaks_maximal_iff
     (c : Classification OperatorCode) (S : List Dimension) :
-    (∀ op, c.IsBrk op → ∀ s t, maximalModel.step op s t →
+    (∀ op, c.IsIdentityBreaking op → ∀ s t, maximalModel.step op s t →
         ¬ AgreesOn maximalModel S s t) ↔
-      ∀ op, c.IsBrk op →
+      ∀ op, c.IsIdentityBreaking op →
         ∃ C, C ∈ requirements op ∧ ∀ d, d ∈ C → d ∈ S := by
   constructor
   · intro h op hop

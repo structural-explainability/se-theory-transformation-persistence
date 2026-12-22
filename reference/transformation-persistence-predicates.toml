@@ -18,3 +18,53 @@ lean_symbol = "SE.TransformationPersistence.AgreesOn"
 lean_kind = "def"
 source_module = "SE.TransformationPersistence.Observer"
 description = "Agreement between configurations on selected dimensions."
+
+[predicate.Blocks]
+order = 2
+id = "Blocks"
+cite_id = "TP.DEF.BLOCKS"
+name = "Blocks"
+lean_symbol = "SE.TransformationPersistence.Blocks"
+lean_kind = "def"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Every clause in `K` is hit by some commitment in `S`."
+
+[predicate.MinimalBlocking]
+order = 3
+id = "MinimalBlocking"
+cite_id = "TP.DEF.MINIMAL_BLOCKING"
+name = "Minimal blocking"
+lean_symbol = "SE.TransformationPersistence.MinimalBlocking"
+lean_kind = "def"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "`S` blocks, and removing any one member stops it blocking (inclusion-minimal)."
+
+[predicate.KWiseComplete]
+order = 4
+id = "KWiseComplete"
+cite_id = "TP.DEF.KWISE_COMPLETE"
+name = "K-wise complete"
+lean_symbol = "SE.TransformationPersistence.KWiseComplete"
+lean_kind = "def"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "Every finite blocking set has a blocking subset of at most `n` members."
+
+[predicate.HitsClause]
+order = 5
+id = "HitsClause"
+cite_id = "TP.DEF.HITS_CLAUSE"
+name = "Hits clause"
+lean_symbol = "SE.TransformationPersistence.HitsClause"
+lean_kind = "def"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "The footprint of `op` meets the clause `C`."
+
+[predicate.BlocksOp]
+order = 6
+id = "BlocksOp"
+cite_id = "TP.DEF.BLOCKS_OP"
+name = "Blocks op"
+lean_symbol = "SE.TransformationPersistence.BlocksOp"
+lean_kind = "def"
+source_module = "SE.TransformationPersistence.Blocking"
+description = "The operators in `S` together hit every required clause of `b`."

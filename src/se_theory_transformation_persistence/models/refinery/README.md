@@ -92,6 +92,17 @@ A classification built up by checking each new decision against each earlier one
 can lose dimension-level auditability without any pairwise warning.
 The full criterion has to be rechecked as decisions accumulate.
 
+**Proved in Lean since** (`SE.TransformationPersistence.Blocking`).
+An inclusion-minimal blocking set has at most as many members as the blocked operator
+has required clauses (`TP.THM.MINIMAL_BLOCKING_LENGTH_LE`), and checking every set of at most
+`n` decisions suffices exactly when no inclusion-minimal blocking set is larger
+(`TP.THM.KWISE_COMPLETE_IFF`). No operator has more than two required clauses,
+so pairs suffice for the actual taxonomy (`TP.THM.MINIMAL_BLOCKING_LENGTH_LE_TWO`),
+and {BR, SP} against CP is the only joint conflict among operators other than the blocked one
+(`TP.THM.MINIMAL_BLOCKING_AVOIDING_IFF`). The 85 pairwise conflicts are recounted by kernel
+evaluation (`TP.THM.PAIRWISE_CONFLICTS_LENGTH`); this shares the taxonomy source with the
+generated module, so it corroborates the encoding, not the taxonomy.
+
 ## Retrospective and Prospective Readings
 
 Retrospectively, a stated classification is audited as the Alloy model does.
@@ -115,3 +126,5 @@ are forced. The judgments transfer unchanged.
    Whether the minimal jointly conflicting sets of preserving operators
    (such as {BR, SP} against CP) should be listed too, as guidance for classification design,
    is for review.
+   *Update:* the Lean results above settle the list for the current taxonomy ({BR, SP} against CP
+   is the only one). Whether to add it to the models is still for review.
