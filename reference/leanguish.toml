@@ -1,0 +1,49 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+Understanding how an entity changes can inform an investigation of whether
+its identity persists. Relocating a machine changes its location, but may
+leave its physical composition, function, and other identifying properties
+unchanged.
+
+Transformation Persistence connects formal descriptions of change with
+identity classifications and observations of selected properties. In the
+most permissive model of these changes, it characterizes when observing a
+selection of properties can reveal every change classified as breaking
+identity while remaining unaffected by every change classified as preserving
+it. These relationships are established without assuming that agreement on
+observed properties is sufficient to establish identity.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.Persistence.Classification.liftFamily",
+    "SE.TransformationPersistence.observe",
+    "SE.TransformationPersistence.presentationSound_observe_maximal_iff",
+    "SE.TransformationPersistence.detectsBreaks_maximal_iff",
+    "SE.TransformationPersistence.auditable_iff_forall_not_blocksOp",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.TransformationPersistence.joint_pair_iff",
+]
