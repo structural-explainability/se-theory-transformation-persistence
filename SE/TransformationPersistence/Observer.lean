@@ -92,12 +92,12 @@ theorem presentationSound_observe_iff (M : StateModel)
   · intro h x y hxy
     unfold Classification.identityRel at hxy
     induction hxy with
-    | rel hr =>
+    | rel _ _ hr =>
       obtain ⟨op, hop, hst⟩ := hr
       exact (observe_eq_iff M S _ _).2 (h op hop _ _ hst)
     | refl _ => rfl
-    | symm _ ih => exact ih.symm
-    | trans _ _ ih1 ih2 => exact ih1.trans ih2
+    | symm _ _ _ ih => exact ih.symm
+    | trans _ _ _ _ _ ih1 ih2 => exact ih1.trans ih2
 
 -- RR.DEFINES: TP.THM.PRESENTATION_SOUND_OF_DISJOINT
 /-- Footprint criterion: if `S` avoids the footprint of every preserving

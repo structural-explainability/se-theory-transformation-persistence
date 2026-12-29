@@ -13,7 +13,7 @@
 # ============================================================
 
 name = "se-theory-transformation-persistence"
-version = "0.4.0" # CUSTOM: Sets the current release version
+version = "0.5.0" # CUSTOM: Sets the current release version
 license = "Apache-2.0"
 
 # ============================================================
@@ -31,12 +31,12 @@ testDriver = "SETest"
 [[require]]
 name = "se-theory-transformation"
 git = "https://github.com/structural-explainability/se-theory-transformation"
-rev = "v0.6.1"
+rev = "v0.7.0"
 
 [[require]]
 name = "se-theory-persistence"
 git = "https://github.com/structural-explainability/se-theory-persistence"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 # ============================================================
 # === PUBLIC LIBRARY ===
